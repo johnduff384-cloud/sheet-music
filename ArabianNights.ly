@@ -4,7 +4,7 @@
   
   % Au centre : petit titre en haut, gros titre juste en dessous
   dedication = \markup \column {
-    \fontsize #0 "From ALADDIN"
+    \fontsize #-0.5 "From ALADDIN"
     \vspace #0.5 % <-- Ajustez ce chiffre pour plus ou moins d'espace
   }
   title = \markup \column {
@@ -16,8 +16,8 @@
   poet = "Tuba Sib"
 
   % À droite sur 3 lignes (uniquement via composer)
-  composer = \markup \override #'(baseline-skip . 2.2) \right-column {
-    \bold "Music by ALAN MANKEN"
+  composer = \markup \fontsize #-2 \override #'(baseline-skip . 2.2) \right-column {
+    \bold "Music by ALAN MENKEN"
     \bold "Lyrics by HOWARD ASHMAN"
     \italic "Arranged by JOHNNIE VINSON"
   }
