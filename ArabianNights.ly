@@ -23,6 +23,11 @@
   }
 }
 
+\paper {
+  ragged-bottom = ##f       % Étire toutes les pages complètes (déjà actif par défaut)
+  ragged-last-bottom = ##f  % Étire aussi la dernière page jusqu'en bas
+}
+
 % 1. Déclaration de la variable contenant les 3 réglages
 gros_marcato_style = {
   \once \override Script.outside-staff-priority = #450
@@ -58,7 +63,9 @@ Tuba_en_Ut = {
     \override DynamicLineSpanner.staff-padding = #4
 
     % Éloigne les cadres de reprise de la portée (défaut : ~1.5)
-    \override Score.VoltaBracketSpanner.staff-padding = #4.5
+    \override Score.VoltaBracketSpanner.padding = #1
+    \override Score.VoltaBracket.edge-height = #'(3 . 3) % <-- (patte gauche . patte droite)
+    
 
     <a, \tweak font-size #-3 a'>1\f^\markup \override #'(baseline-skip . 2.2) \left-column {
     \bold "Mysteriuosly"
@@ -73,7 +80,7 @@ Tuba_en_Ut = {
 
   \repeat volta 2 {
     % Syntaxe valide pour aligner à gauche de la barre de mesure :
-  \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+    \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
     \carre "8"
     d,\mp r a' r | % 8
     d, r a' r | % 9
@@ -116,28 +123,33 @@ Tuba_en_Ut = {
     f r c r | % 36
     d r a' r | % 37
     d, r bes' a | % 38
-    % 1. Ouvre le crochet avec votre texte personnalisé à l'intérieur
-    \set Score.repeatCommands = #'((volta "1. Optionnal repeat"))
-    d, r a' r | % 39
-    \barNumberCheck #40
-    d, r a' r | \break % 40
+   
+    \alternative {
+      \volta 1 {
+        % 3. Texte personnalisé décalé (X = droite . Y = bas)
+        \once \override Score.VoltaBracket.text = \markup \translate #'(0.5 . -0.6) "1. Optional repeat"
+         d, r a' r | % 39
+        \barNumberCheck #40
+        d, r a' r | \break % 40
 
-    d, r a' r | % 41
-    d, r a' r | % 42
+        d, r a' r | % 41
+        d,\> r a' r \bar ":|." % 42
+        }
 
-    % 2. Ferme la 1re fois, affiche la barre de reprise et ouvre la 2e fois
-    \set Score.repeatCommands = #'((volta #f) end-repeat (volta "2. Suite"))
+      \volta 2 {
+        \tweak text \markup \translate #'(0.5 . -0.6) "2. Suite"
+        d,\!  r a' r | % 43
+        }
+    } 
     
-
-    % 3. Ferme le crochet de 2e fois
-    \set Score.repeatCommands = #'((volta #f))
-    f,1 |
   }
-
+  d,\< r a' r | % 44
+  d, a'8-. a-. bes4-. \gros_marcato_style a^\marcato | % 45
+  \gros_marcato_style d,\ff^\marcato r r2 \bar "|." % 46 et fin
   }
 }
 
 %% Exemple de musique pour tester le rendu
 \score {
-  \Tuba_en_Ut
+  \transpose c d {\Tuba_en_Ut }
   }
