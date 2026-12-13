@@ -1,6 +1,6 @@
 \version "2.26.0"
 
-  #(set-global-staff-size 17)
+  #(set-global-staff-size 16.7)
 
   \header {
     
@@ -33,24 +33,18 @@
 
 
 \paper {
-  %ragged-bottom = ##f       % Étire toutes les pages complètes (déjà actif par défaut)
-  %ragged-last-bottom = ##f  % Étire aussi la dernière page jusqu'en bas
+  system-system-spacing = % Gérer espace entre les portées.
+    #'((basic-distance . 6)
+       (minimum-distance . 5)
+       (padding . 1)
+       (stretchability . 50))
+  ragged-bottom = ##f       % Étire toutes les pages complètes (déjà actif par défaut)
+  ragged-last-bottom = ##f  % Étire aussi la dernière page jusqu'en bas
 
   %markup-system-spacing.basic-distance = #2 % <= ajuster cette valeur pour espace entre titre et portée.
   % Optionnel : garantit un écart minimal même si la page est très chargée
   %markup-system-spacing.padding = #2
 }
-
-%{addStaccato = #(define-music-function (music) (ly:music?)
-  (music-map
-    (lambda (m)
-      (if (or (music-is-of-type? m 'note-event)
-              (music-is-of-type? m 'event-chord))
-          (ly:music-set-property! m 'articulations
-            (append (ly:music-property m 'articulations)
-                    (list (make-music 'ArticulationEvent 'articulation-type "staccato")))))
-      m)
-    music)) %}
 
 % 1. Déclaration de la variable contenant les 3 réglages
 gros_marcato_style = {
@@ -187,18 +181,44 @@ Tuba = \relative c, { %\transpose c c {
   \carre "57"
   \once \override TextScript.padding = #1.5
   aes-._\markup \italic "cresc." r aes-. r | % 57
-  a r a r | % 58
-  bes r g r | % 59
-  c bes aes? g | %60
+  a-. r a-. r | % 58
+  bes-. r g-. r | % 59
+  c-. bes-. aes?-. g-. | %60
   \once \override DynamicLineSpanner.staff-padding = #1.5 % Remonte uniquement ce \f
-  f\f r f r | % 61
-   bes, r bes r | \break % 62
+  f-.\f r f-. r | % 61
+  bes,-. r bes-. r | \break % 62
 
-   \barNumberCheck #63
-   es r b r | % 63
+  \barNumberCheck #63
+  es-. r b-. r | % 63
+  es-. es-. d-. des-. | % 64
+  \carre "65"
+  \repeat unfold 2 {c-. r g'-. r |} % 65 et 66
+  c,-. r bes-. r | % 67
+  es-. r bes'-. r | % 68
+  \repeat unfold 2 {c,-. r  fis-. g-. |} \break % 69 et 70
 
+  \barNumberCheck #71
+  f!-. r f-. r | % 71
+  bes,-. c-. cis-. d-. | % 72
+  \carre "73"
+  c!-. r g'-. r | % 73
+  c,-. r g'-. r| % 74
+  bes,-. r bes-. r | % 75
+  es-. r bes'-. r | % 76
+  aes-. r a-. r | % 77
+  bes-. r es,-. r | \break % 78
 
-  \bar "|." % 67
+  \barNumberCheck #79
+  \carre "79"
+  \once \override TextScript.padding = #1.5
+  ges-._\markup \italic "cresc." r des-. r | % 79
+  ges-. f-. es-. des-. | % 80
+  f-. r f-. r | % 81
+  bes,-. bes-. c-. d-. | % 82
+  es-.\ff d-. c-. bes-. | % 83
+  aes'-. g-. f-. es-. | % 84
+  r1 | % 85
+  r2 \gros_marcato_style es4^\marcato r4 \bar "|." % 86
   
 }
 
