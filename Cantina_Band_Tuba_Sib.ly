@@ -1,6 +1,6 @@
 \version "2.26.0"
 
-  #(set-global-staff-size 16.7)
+  #(set-global-staff-size 16.3) % Taille globale de la partition, defaut : 
 
   \header {
     
@@ -226,7 +226,7 @@ Tuba = \relative c, { %\transpose c c {
 \score {
     \new Staff = "P1"
       
-           \transpose c c {\Tuba}
+           \transpose c d {\Tuba}
         }
       
 
