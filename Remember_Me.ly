@@ -148,10 +148,61 @@ Tuba = \relative c, { %\transpose c c {
   >> |                 % 3. Fin du passage simultané
   \carre "25"
   es4-.\mf bes'-.^\markup { \musicglyph "scripts.segno" } es,-. bes'-. | % 25
-  ces-. ces-. aes-. ces-. | % 26
+  ces-. ces-. aes-. ces-. | \break % 26
 
-  \repeat unfold 2 { |} % 05 et 06
-  
+  \barNumberCheck #27
+  es,-. bes'-. es,-. bes-. | % 27
+  des-. des-. g-. g-. | % 28
+  c,-. g'-. c,-. c-. | % 29
+  des-. aes'-. es-. es-. | % 30
+  aes-. es-. aes-. aes-. | % 31
+  \gros_marcato_style
+  b^\marcato r r8 bes,!-.\mf c-. d-. | \break % 32
+
+  \barNumberCheck #33
+  es4-. bes'-. es,-. bes'-. | % 33
+  b-. f-. b-. f-. | % 34
+  es-. bes'!-. es, bes' | % 35
+  bes bes es, es | % 36
+  <<
+    {aes es aes es} % 37
+    { s2... s16^\markup { \right-align \concat { \bold "To Coda " \musicglyph "scripts.coda" } } }
+  >> | \break
+
+  \barNumberCheck #38
+  g4-. b-. c-. ges-. | % 38
+  f4. f8 f4. f8 | % 39
+  \gros_marcato_style
+  bes4^\marcato r bes,8-. bes-. c-. d-. |  % 40
+  es4-. bes2.-> | % 41
+  \carre "42"
+  es4.\f g8( g4) bes | % 42
+  aes4. bes8( bes4) bes | \break % 43
+
+  \barNumberCheck #44
+  es,4. g8( g4) bes | % 44
+   <<
+    {bes,1\>} % 37
+    { s2... s16\!^\markup { \right-align \concat { \bold "D.S. al Coda" } }}
+  >> |\bar "||"
+
+  % 1. Arrêt propre de la portée
+  \stopStaff
+  \cadenzaOn
+  %\omit Staff.BarLine % Empêche toute barre de mesure fantôme
+
+  % 2. Espace blanc pur (ajuste le #12 selon la largeur voulue)
+  \once \override TextScript.X-extent = #'(0 . 12)
+  s4-\markup { "" }
+
+  % 3. Reprise de la portée
+  \undo \omit Staff.BarLine
+  \cadenzaOff
+  \startStaff
+  \set Staff.forceClef = ##t % Force l'affichage de la clé
+  \key es \major             % Réaffiche l'armure (mets la tonalité de ton morceau)
+
+  g'4-- b!-- c--  b! -- | % 46
 %{
   \carre "9"
   \barNumberCheck #09
