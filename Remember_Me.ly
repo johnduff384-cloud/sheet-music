@@ -2,7 +2,7 @@
 
   #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
 
-  \header {
+\header {
     
   % Au centre : petit titre en haut, gros titre juste en dessous
   dedication = \markup \column {
@@ -105,13 +105,51 @@ Tuba = \relative c, { %\transpose c c {
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
 
-  \override DynamicLineSpanner.staff-padding = #3 % Ecart note - nuance
+  \override DynamicLineSpanner.staff-padding = #5 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
   aes'1\f | % 01
   g4\> b! c2 | % 02
   bes!4\mf bes2 bes4 | % 03
-  bes1\>
+  bes,1\>_\markup { \italic "rit." } | % 04
+  \carre "5"
+  \once \override MultiMeasureRestText.parent-alignment-X = #LEFT
+  \once \override MultiMeasureRestText.self-alignment-X = #LEFT
+  \once \override MultiMeasureRestText.padding = #2
+  R1*7\!_\markup { \italic "a tempo" } | % 7 mesures vides (R1 pour une mesure à 4/4, multiplié par 7) %05
+  r2 \once \override TextScript.staff-padding = #5
+  bes'_\markup { \bold "mp" \italic "rit." } | % 12
+  \carre "13"
+  \once \override TextScript.staff-padding = #5
+  es,2._\markup { \italic "   a tempo" }
+  es4 | \break % 13
+
+  \barNumberCheck #14
+  ces'2. aes4 | % 14
+  es2. es4 | % 15
+  bes'2\< es,4 es | % 16
+  aes1\mf | % 17
+  g4\> b c c | % 18
+  ces1 \p | % 19
+  r1_\markup { \italic "rit." } \bar "||" \break % 20
+
+  \barNumberCheck #21
+  \carre "21"
+  \tempo \markup \fontsize #-0.5 \left-column {
+    \line { \smaller \general-align #Y #DOWN \note {4} #UP "= 112" }
+    \italic "Suddenly Fast"
+  }
+  es,4-.\mf bes-. es-. bes'-. | % 21
+  aes-. es-. bes'-. bes-. | % 22
+  es,4-. bes-. es-. es-. | % 23
+  <<                   % 2. Début du passage simultané (en même temps)
+    { bes1 }           %    -> Couche A : la ronde tenue
+    { s2.\> s4\mp }    %    -> Couche B : les silences invisibles qui portent la nuance
+  >> |                 % 3. Fin du passage simultané
+  \carre "25"
+  es4-.\mf bes'-.^\markup { \musicglyph "scripts.segno" } es,-. bes'-. | % 25
+  ces-. ces-. aes-. ces-. | % 26
+
   \repeat unfold 2 { |} % 05 et 06
   
 %{
@@ -217,7 +255,9 @@ Tuba = \relative c, { %\transpose c c {
   es-.\ff d-. c-. bes-. | % 83
   aes'-. g-. f-. es-. | % 84
   r1 | % 85
-  r2 \gros_marcato_style es4^\marcato r4 \bar "|." % 86 %}
+  r2 \gros_marcato_style es4^\marcato r4 \bar "|." % 86 
+  
+%}
   
 }
 
@@ -240,6 +280,11 @@ Tuba = \relative c, { %\transpose c c {
     \override Tie.details.note-head-gap = #2.1
     % Réduit l'écartement vertical par rapport à l'axe de la note
     \override Tie.details.outer-tie-vertical-distance-symmetry-penalty-factor = #-3
+
+    \context {
+    \Score
+    \override NonMusicalPaperColumn.line-break-permission = ##f
+  }
   }
   % To create MIDI output, uncomment the following line:
   % \midi { \tempo 4 = 100 }
