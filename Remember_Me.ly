@@ -134,7 +134,7 @@ Tuba = \relative c, { %\transpose c c {
 
   aes'1\f | % 01
   g4\> b! c2 | % 02
-  bes!4\mf bes2 bes4 | % 03
+  bes4\mf bes2 bes4 | % 03
   bes,1\>_\markup { \italic "rit." } | % 04
   \carre "5"
   \once \override MultiMeasureRestText.parent-alignment-X = #LEFT
@@ -181,24 +181,24 @@ Tuba = \relative c, { %\transpose c c {
   des-. aes'-. es-. es-. | % 30
   aes-. es-. aes-. aes-. | % 31
   \gros_marcato_style
-  b^\marcato r r8 bes,!-.\mf c-. d-. | \break % 32
+  b^\marcato r r8 bes,-.\mf c-. d-. | \break % 32
 
   \barNumberCheck #33
-  es4-. bes'-. es,-. bes'-. | % 33
-  b-. f-. b-. f-. | % 34
-  es-. bes'!-. es, bes' | % 35
-  bes bes es, es | % 36
+  es4_. bes'_. es,_. bes'_. | % 33
+  b_. f_. b_. f_. | % 34
+  es_. bes'_. es,_. bes'_. | % 35
+  bes_. bes_. es,_. es_. | % 36
   <<
-    {aes es aes es} % 37
+    {aes_. es_. aes_. es_.} % 37
     { s2... s16^\markup { \right-align \concat { \bold "To Coda " \musicglyph "scripts.coda" } } }
   >> | \break
 
   \barNumberCheck #38
-  g4-. b-. c-. ges-. | % 38
+  g4_. b_. c_. ges_. | % 38
   f4. f8 f4. f8 | % 39
   \gros_marcato_style
-  bes4^\marcato r bes,8-. bes-. c-. d-. |  % 40
-  es4-. bes2.-> | % 41
+  bes4^\marcato r bes,8_. bes_. c_. d_. |  % 40
+  es4-. bes2._> | % 41
   \carre "42"
   es4.\f g8( g4) bes | % 42
   aes4. bes8( bes4) bes | \break % 43
@@ -230,9 +230,9 @@ Tuba = \relative c, { %\transpose c c {
   \once \override Score.RehearsalMark.self-alignment-X = #LEFT
   \once \override Score.RehearsalMark.break-visibility = #all-visible
   \mark \markup { \musicglyph "scripts.coda" \bold " Coda" }
-  g'4-- b!-- c--  b! -- | % 46
+  g'4_- b!_- c_-  b! _- | % 46
   f1->\sfp\< \bar "||" % 47
-  r4\!^\markup { \bold "Slower" } bes,?2->\f\< bes4 | % 48
+  r4\!^\markup { \bold "Slower" } bes,2->\f\< bes4 | % 48
   es1\fermata\ff | % 49
   \gros_marcato_style
   es4\marcato r4 r2 \bar "|." % 50
