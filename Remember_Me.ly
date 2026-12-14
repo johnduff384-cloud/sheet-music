@@ -48,9 +48,11 @@
 
 % 1. Déclaration de la variable contenant les 3 réglages
 gros_marcato_style = {
+  \override Script.direction = #UP
   \once \override Script.outside-staff-priority = #450
   \once \override Script.staff-padding = #1.5
   \once \override Script.font-size = #3
+  
 }
 
 % 2. Définition de la commande \carre qui prend un texte en paramètre
@@ -89,10 +91,32 @@ carre = #(define-music-function (texte) (markup?)
   }
   \context {
     \Score
-    autoBeaming = ##f
+    autoBeaming = ##f     % Remplace le marcato par un grand chapeau à deux branches fines égales
+    \override Script.stencil = #(lambda (grob)
+      (if (equal? (ly:grob-property grob 'script-type) "marcato")
+          (grob-interpret-markup grob
+            (markup #:override '(thickness . 1.2)
+                    #:combine (#:draw-line '(-0.5 . -1.6))
+                              (#:draw-line '(0.5 . -1.6))))
+          (ly:script-interface::print grob)))
+
+      \override MultiMeasureRest.expand-limit = #1
+    \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
+    \override MultiMeasureRest.minimum-length = #10
+    
+   % Aplatit réellement la courbe (défaut : 1.0 -> passez à 0.4 ou 0.5)
+    \override Tie.details.height-limit = #0.4
+    % Rapproche les pointes de la liaison des têtes de notes
+    \override Tie.details.note-head-gap = #2.1
+    % Réduit l'écartement vertical par rapport à l'axe de la note
+    \override Tie.details.outer-tie-vertical-distance-symmetry-penalty-factor = #-3
+
+    \override NonMusicalPaperColumn.line-break-permission = ##f
+    \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
   }
 }
 Tuba = \relative c, { %\transpose c c {
+  \override Staff.Clef.full-size-change = ##t
   \clef bass
   \key es \major
   \numericTimeSignature % Remplace le "C" par "4/4"
@@ -202,113 +226,16 @@ Tuba = \relative c, { %\transpose c c {
   \set Staff.forceClef = ##t % Force l'affichage de la clé
   \key es \major             % Réaffiche l'armure (mets la tonalité de ton morceau)
 
+  \once \override Score.RehearsalMark.break-align-symbols = #'(clef)
+  \once \override Score.RehearsalMark.self-alignment-X = #LEFT
+  \once \override Score.RehearsalMark.break-visibility = #all-visible
+  \mark \markup { \musicglyph "scripts.coda" \bold " Coda" }
   g'4-- b!-- c--  b! -- | % 46
-%{
-  \carre "9"
-  \barNumberCheck #09
-  \repeat unfold 2 {c-. r g'-. r |} % 09 et 10
-  bes,-. r bes-. r | % 11
-  es-. r bes'-. r | % 12
-  aes-. r aes-. r | % 13
-  es-. r c-. r | % 14
-  f-. r bes,-. r | % 15
-  es-. d-. c-. bes-. | \break% 16
-
-  \carre "17"
-  \barNumberCheck #17
-  c4-.\mf r g'-. r | % 17
-  \repeat unfold 2 {c,-. r g'-. r |} % 18 et 19
-  c,-. r fis-. g-. | % 20
-  \repeat unfold 3 {c,-. r g'-. r |} % 21 à 23
-  des r bes bes | \break % 24
-
-  \carre "25"
-  \barNumberCheck #25
-  \repeat unfold 4 {c-. r g'-. r |} % 25 à 28
-  \once \override TextScript.padding = #1.5
-  aes-._\markup \italic "cresc." r a-. r | % 29
-  bes-. r8 c8( c4) c-. | % 30
-  f,-. r bes4. es,8_>\f | % 31
-  r4 d4-. c-. bes-. | \break  % 32
-
-  \barNumberCheck #33
-  \carre "33"
-  \once \override TextScript.padding = #1
-  c-.\mf^\markup \fontsize #-1.5 \italic "stagger breathing as needeed" bes'-. aes-. g-. | % 33
-  f-. es-. d-.c-. | % 34
-  c'-. bes-. aes-. g-. | % 35
-  f-. es-. d-. c-. | % 36
-  c'-. bes-. aes-. g-. | % 37
-  f-. es-. d-. aes'-. | % 38
-  c,-. r4 r2 | % 39
-  r2 r4 
-    \once \override DynamicLineSpanner.staff-padding = #3.5 % Remonte uniquement ce \f
-      g'-.\f | \break% 40
-
-  \carre "41"
-  \barNumberCheck #41
-  \repeat unfold 3 { % 41 à 46
-    c-. bes-. aes-. g-. |
-    f-. es-. d-. c-. |
-  }
-   c' aes g g | % 47
-   c, r4 r2 \bar ":|." \break % 48
-
-  \carre "49"
-  \barNumberCheck #49
-  bes4-.\mp r f'-. r | % 49
-  bes-. r8 aes8( aes4) f-. | % 50
-  es-. r bes-. r | % 51
-  es-. es-. d-. c-. | % 52
-  bes4-. r f'-. r | % 53
-  bes-. r8 aes8( aes4) f-. | % 54
-  es-. r bes-. r | \break % 55
-
-  \barNumberCheck #56
-  c-. r8 e8( e4) g-. | % 56
-  \carre "57"
-  \once \override TextScript.padding = #1.5
-  aes-._\markup \italic "cresc." r aes-. r | % 57
-  a-. r a-. r | % 58
-  bes-. r g-. r | % 59
-  c-. bes-. aes?-. g-. | %60
-  \once \override DynamicLineSpanner.staff-padding = #1.5 % Remonte uniquement ce \f
-  f-.\f r f-. r | % 61
-  bes,-. r bes-. r | \break % 62
-
-  \barNumberCheck #63
-  es-. r b-. r | % 63
-  es-. es-. d-. des-. | % 64
-  \carre "65"
-  \repeat unfold 2 {c-. r g'-. r |} % 65 et 66
-  c,-. r bes-. r | % 67
-  es-. r bes'-. r | % 68
-  \repeat unfold 2 {c,-. r  fis-. g-. |} \break % 69 et 70
-
-  \barNumberCheck #71
-  f!-. r f-. r | % 71
-  bes,-. c-. cis-. d-. | % 72
-  \carre "73"
-  c!-. r g'-. r | % 73
-  c,-. r g'-. r| % 74
-  bes,-. r bes-. r | % 75
-  es-. r bes'-. r | % 76
-  aes-. r a-. r | % 77
-  bes-. r es,-. r | \break % 78
-
-  \barNumberCheck #79
-  \carre "79"
-  \once \override TextScript.padding = #1.5
-  ges-._\markup \italic "cresc." r des-. r | % 79
-  ges-. f-. es-. des-. | % 80
-  f-. r f-. r | % 81
-  bes,-. bes-. c-. d-. | % 82
-  es-.\ff d-. c-. bes-. | % 83
-  aes'-. g-. f-. es-. | % 84
-  r1 | % 85
-  r2 \gros_marcato_style es4^\marcato r4 \bar "|." % 86 
-  
-%}
+  f1->\sfp\< \bar "||" % 47
+  r4\!^\markup { \bold "Slower" } bes,?2->\f\< bes4 | % 48
+  es1\fermata\ff | % 49
+  \gros_marcato_style
+  es4\marcato r4 r2 \bar "|." % 50
   
 }
 
@@ -316,26 +243,8 @@ Tuba = \relative c, { %\transpose c c {
 \score {
     \new Staff = "P1"
       
-           \transpose c c {\Tuba}
+           \transpose c d {\Tuba}
         }
-      
-
-  \layout { % etendre les barres de répétitons de mesures groupées
-    \override MultiMeasureRest.expand-limit = #1
-    \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
-    \override MultiMeasureRest.minimum-length = #10
-    
-   % Aplatit réellement la courbe (défaut : 1.0 -> passez à 0.4 ou 0.5)
-    \override Tie.details.height-limit = #0.4
-    % Rapproche les pointes de la liaison des têtes de notes
-    \override Tie.details.note-head-gap = #2.1
-    % Réduit l'écartement vertical par rapport à l'axe de la note
-    \override Tie.details.outer-tie-vertical-distance-symmetry-penalty-factor = #-3
-
-    \context {
-    \Score
-    \override NonMusicalPaperColumn.line-break-permission = ##f
-  }
   }
   % To create MIDI output, uncomment the following line:
   % \midi { \tempo 4 = 100 }
