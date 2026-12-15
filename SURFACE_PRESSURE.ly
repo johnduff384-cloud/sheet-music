@@ -173,7 +173,7 @@ Tuba = \relative c, {
   d4_. r r d_- | % 27
 
   fis4_. r r fis_- | % 28
-  fis_. d(_>\f d8) fis4.(_> | \break % 29
+  fis_. d(_>\f d8) fis4.(_> \bar "||" \break % 29
   \carre "30"
    % Affiche : Hip Hop (noire = croche)
   \tempoEquiv "    Hip Hop" 4 8
@@ -201,7 +201,7 @@ Tuba = \relative c, {
 \score {
     \new Staff = "P1"
       
-           \transpose c c {\Tuba}
+           \transpose c d {\Tuba}
         }
 
   % To create MIDI output, uncomment the following line:
