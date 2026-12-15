@@ -143,6 +143,16 @@ Tuba = \relative c, { %\transpose c c {
   \time 4/4
   \grosMarcatoStyle 
   g8\sffz^\marcato r r4 r2 | % 03
+  \carre "4"
+  g8_.\mf r r g_. r4 r8 g_. | % 04
+  f_. r r f_. es_. r r4 | \break % 05
+
+  \barNumberCheck #06
+  r1 | % 06
+  g8_. r r g_. r4 r8 g_. | % 07
+  f_. r r f_. es_. r r4 | % 08
+
+  \bar "|."
 
   %{aes'1\f | % 01
     g4\> b! c2 | % 02
