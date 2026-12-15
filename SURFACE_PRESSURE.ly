@@ -152,9 +152,12 @@ Tuba = \relative c, {
   \repeat unfold 2 { d4_. r r d_- | } % 26 et 27
 
   fis4_. r r fis_- | % 28
-  fis_. d(_> d8) fis4.(_> | % 29
+  fis_. d(_> d8) fis4.(_> | \break % 29
   \carre "30"
+   % Affiche : Hip Hop (noire = croche)
+  \tempoEquiv "    Hip Hop" 4 8
   g8) r r4 r2 | % 30
+  R1*2 | % 31 et 32
   
 
   \bar "|."
