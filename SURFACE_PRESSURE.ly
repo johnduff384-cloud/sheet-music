@@ -165,7 +165,16 @@ Tuba = \relative c, {
   % Affiche : Driving (croche = noire)
   \tempoEquiv "   Driving" 8 4
   g8) r g r g r g r | % 34
-  g8 r g r g r g r | % 34
+  g r g r \grosMarcatoStyle g^\marcato f4._>| % 35
+  es8 r es r es r es r | % 36
+  es r es r \grosMarcatoStyle es^\marcato g4._>| % 37
+  bes8 r bes r f r f r | % 38
+  d r d r bes r bes r | % 39
+  d r d r d r d r | % 40
+  es8 r es r es r es r | % 
+  es8 r es r es r es r | % 
+  es8 r es r es r es r | % 
+  es8 r es r es r es r | % 
 
   \bar "|."
 
