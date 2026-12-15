@@ -37,13 +37,14 @@
 sffz = #(make-dynamic-script "sffz")
 
 % 1. Déclaration de la variable contenant les 3 réglages
-grosMarcatoStyle  = {
+%{grosMarcatoStyle  = {
   \override Script.direction = #UP
   \once \override Script.outside-staff-priority = #450
   \once \override Script.staff-padding = #1.5
   \once \override Script.font-size = #3
   
 }
+%}
 
 % 2. Définition de la commande \carre qui prend un texte en paramètre
 carre = #(define-music-function (texte) (markup?)
@@ -87,6 +88,30 @@ carre = #(define-music-function (texte) (markup?)
     % Décommentez la ligne suivante pour ajuster la densité (1.2 par défaut) :
     % \override SpacingSpanner.spacing-increment = #1.0
   }
+
+  \context {
+    \Voice
+    \override Script.before-line-breaking =
+    #(lambda (grob)
+       (let ((type (ly:event-property (event-cause grob) 'articulation-type)))
+         (if (member type '(marcato "marcato"))
+             (begin
+               (ly:grob-set-property! grob 'direction UP)
+               (ly:grob-set-property! grob 'outside-staff-priority 450)
+               (ly:grob-set-property! grob 'staff-padding 1.5)
+               (ly:grob-set-property! grob 'stencil
+                 (make-path-stencil
+                   '(moveto -0.62 0.0   ; Bas gauche extérieur (largeur totale)
+                     lineto -0.04 1.5  ; Sommet gauche (pointe supérieure)
+                     lineto  0.05 1.5  ; Sommet droit (épaisseur de la pointe)
+                     lineto  0.62 0.0   ; Bas droite extérieur
+                     lineto  0.37 0.0   ; Bas droite intérieur -> branche droite ÉPAISSE (0.25)
+                     lineto  -0.05 1.11  ; Creux intérieur du V
+                     lineto -0.48 0.0   ; Bas gauche intérieur -> branche gauche FINE (0.14)
+                     closepath)
+                   0.02  ; Léger lissage des angles (0 = angles ultra-piquants)
+                   1 1 #t)))))) % #t = remplit la forme en noir
+  }
 }
 Tuba = \relative c, { 
   \override Staff.Clef.full-size-change = ##t
@@ -107,13 +132,12 @@ Tuba = \relative c, {
   \override DynamicLineSpanner.staff-padding = #4 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
-  \grosMarcatoStyle 
-  g'8_\sffz^\marcato r r4 r2 | % 01
+  g'8_\sffz^^ r r4 r2 | % 01
   \time 2/4
   r2 | % 02
   \time 4/4
-  \grosMarcatoStyle 
-  g8\sffz^\marcato r r4 r2 | % 03
+
+  g8\sffz^^ r r4 r2 | % 03
   \carre "4"
   g8_.\mf r r g_. r4 r8 g_. | % 04
   f_. r r f_. es_. r r4 | \break % 05
@@ -132,8 +156,8 @@ Tuba = \relative c, {
   \carre "14"
   % Affiche : Driving (croche = noire)
   \tempoEquiv "   Driving" 8 4
-  \grosMarcatoStyle 
-  g4\f^\marcato r8 g_> r4 g_- | % 14
+
+  g4\f^^ r8 g_> r4 g_- | % 14
   g4_. r8 g_> r4 g_- | % 15
   f4_. r8 f_> r4 f_- | % 16
   ees4_. r8 es_> r4 es_- | % 17
@@ -144,8 +168,7 @@ Tuba = \relative c, {
   ees4_. r8 es_> r4 es_- | % 21
 
   \carre "22"
-   \grosMarcatoStyle 
-  g4^\marcato r8 g_> r4 g_- | % 22
+  g4^^ r8 g_> r4 g_- | % 22
   g4_. r8 g_> r4 g_- | % 23
   f4_. r8 f_> r4 f_- | % 24
   es4_. r8 es_> r4 es_- | % 25
@@ -165,18 +188,19 @@ Tuba = \relative c, {
   % Affiche : Driving (croche = noire)
   \tempoEquiv "   Driving" 8 4
   g8) r g r g r g r | % 34
-  g r g r \grosMarcatoStyle g^\marcato f4._>| % 35
+  g r g r g^\marcato f4._>| % 35
   es8 r es r es r es r | % 36
-  es r es r \grosMarcatoStyle es^\marcato g4._>| % 37
+  es r es r es^^ g4._>| % 37
   bes8 r bes r f r f r | % 38
   d r d r bes r bes r | % 39
   d r d r d r d r | % 40
-  es8 r es r es r es r | % 
-  es8 r es r es r es r | % 
-  es8 r es r es r es r | % 
-  es8 r es r es r es r | % 
+  fis r fis r fis r fis r | % 41
+  d\fp\<^^ r d^^ r d^^ r d^^ r | % 42
+  d^^ r d^^ r d^^ d^^ d^^ d^^ | % 43
+  g4^^\ff g^^ r2 \bar "|." % 44
 
-  \bar "|."
+
+  
 
   %{aes'1\f | % 01
     g4\> b! c2 | % 02
