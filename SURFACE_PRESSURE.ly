@@ -102,6 +102,7 @@ Tuba = \relative c, {
 
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
+  \override MultiMeasureRest.expand-limit = #1
 
   \override DynamicLineSpanner.staff-padding = #4 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
@@ -149,16 +150,22 @@ Tuba = \relative c, {
   f4_. r8 f_> r4 f_- | % 24
   es4_. r8 es_> r4 es_- | % 25
 
-  \repeat unfold 2 { d4_. r r d_- | } % 26 et 27
+  d4_.\mf\< r r d_- | % 26
+  d4_. r r d_- | % 27
 
   fis4_. r r fis_- | % 28
-  fis_. d(_> d8) fis4.(_> | \break % 29
+  fis_. d(_>\f d8) fis4.(_> | \break % 29
   \carre "30"
    % Affiche : Hip Hop (noire = croche)
   \tempoEquiv "    Hip Hop" 4 8
   g8) r r4 r2 | % 30
   R1*2 | % 31 et 32
-  
+  r2 r4 fis(_>\f \bar "||" % 33
+  \carre "34"
+  % Affiche : Driving (croche = noire)
+  \tempoEquiv "   Driving" 8 4
+  g8) r g r g r g r | % 34
+  g8 r g r g r g r | % 34
 
   \bar "|."
 
