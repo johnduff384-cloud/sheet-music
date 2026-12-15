@@ -3,6 +3,8 @@
   #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
 
 \header {
+
+  "id: software" = copisteria
     
   % Au centre : petit titre en haut, gros titre juste en dessous
   dedication = \markup \column {
@@ -29,21 +31,6 @@
     \bold "LIN-MANUEL MIRANDA"
     \italic"Arranged by Paul MURTHA"
   }
-}
-
-
-\paper {
-  system-system-spacing = % Gérer espace entre les portées.
-    #'((basic-distance . 6)
-       (minimum-distance . 5)
-       (padding . 1)
-       (stretchability . 50))
-  ragged-bottom = ##f       % Étire toutes les pages complètes (déjà actif par défaut)
-  ragged-last-bottom = ##f  % Étire aussi la dernière page jusqu'en bas
-
-  %markup-system-spacing.basic-distance = #2 % <= ajuster cette valeur pour espace entre titre et portée.
-  % Optionnel : garantit un écart minimal même si la page est très chargée
-  %markup-system-spacing.padding = #2
 }
 
 % Déclarations globales (en dehors de tout bloc { ... })
@@ -79,46 +66,29 @@ carre = #(define-music-function (texte) (markup?)
       \box \fontsize #-2 #texte
   #})
 
-  "id: software" = copisteria
+  tempoEquiv = #(define-music-function (texte durA durB) (markup? ly:duration? ly:duration?)
+  #{
+    \tempo \markup \bold \concat {
+      #texte
+      " ("
+      \smaller \general-align #Y #DOWN \note #durA #UP
+      " = "
+      \smaller \general-align #Y #DOWN \note #durB #UP
+      ")"
+    }
+  #})
 
 \layout {
   \context {
-    \Staff
-    printKeyCancellation = ##f
-    
-     %\Score % ou \Staff pour une seule portée
-    % Éloigne les nuances de la portée (défaut : 1.2)
-    \override DynamicLineSpanner.staff-padding = #1.2
-    % Éloigne les nuances des notes graves/liaisons (défaut : 0.6)
-    \override DynamicLineSpanner.padding = #0.6
-  }
-  \context {
     \Score
-    autoBeaming = ##f     % Remplace le marcato par un grand chapeau à deux branches fines égales
-    \override Script.stencil = #(lambda (grob)
-      (if (equal? (ly:grob-property grob 'script-type) "marcato")
-          (grob-interpret-markup grob
-            (markup #:override '(thickness . 1.2)
-                    #:combine (#:draw-line '(-0.5 . -1.6))
-                              (#:draw-line '(0.5 . -1.6))))
-          (ly:script-interface::print grob)))
-
-      \override MultiMeasureRest.expand-limit = #1
-    \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
-    \override MultiMeasureRest.minimum-length = #10
-    
-   % Aplatit réellement la courbe (défaut : 1.0 -> passez à 0.4 ou 0.5)
-    \override Tie.details.height-limit = #0.4
-    % Rapproche les pointes de la liaison des têtes de notes
-    \override Tie.details.note-head-gap = #2.1
-    % Réduit l'écartement vertical par rapport à l'axe de la note
-    \override Tie.details.outer-tie-vertical-distance-symmetry-penalty-factor = #-3
-
-    \override NonMusicalPaperColumn.line-break-permission = ##f
+    % Ligne supprimée : NonMusicalPaperColumn.line-break-permission = ##f
     \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
+    
+    % Décommentez la ligne suivante pour ajuster la densité (1.2 par défaut) :
+    % \override SpacingSpanner.spacing-increment = #1.0
   }
 }
-Tuba = \relative c, { %\transpose c c {
+Tuba = \relative c, { 
   \override Staff.Clef.full-size-change = ##t
   \clef bass
   \key bes \major
@@ -133,7 +103,7 @@ Tuba = \relative c, { %\transpose c c {
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
 
-  \override DynamicLineSpanner.staff-padding = #5 % Ecart note - nuance
+  \override DynamicLineSpanner.staff-padding = #4 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
   \grosMarcatoStyle 
@@ -151,6 +121,41 @@ Tuba = \relative c, { %\transpose c c {
   r1 | % 06
   g8_. r r g_. r4 r8 g_. | % 07
   f_. r r f_. es_. r r4 | % 08
+  r2 r8 d(_> d16) fis8._> | % 09
+  g8_. r r g_. r4 r8 g_. | % 10
+  f_. r r f_. es_. r r4 | % 11
+  d8_. r r d_. d_. r r4 | % 12
+  fis8_. r r fis_. r d(_> d16) fis8._> | \break % 13
+
+  \barNumberCheck #14
+  \carre "14"
+  % Affiche : Driving (croche = noire)
+  \tempoEquiv "   Driving" 8 4
+  \grosMarcatoStyle 
+  g4\f^\marcato r8 g_> r4 g_- | % 14
+  g4_. r8 g_> r4 g_- | % 15
+  f4_. r8 f_> r4 f_- | % 16
+  ees4_. r8 es_> r4 es_- | % 17
+  
+  g4_. r8 g_> r4 g_- | % 18
+  g4_. r8 g_> r4 g_- | % 19
+  f4_. r8 f_> r4 f_- | % 20
+  ees4_. r8 es_> r4 es_- | % 21
+
+  \carre "22"
+   \grosMarcatoStyle 
+  g4^\marcato r8 g_> r4 g_- | % 22
+  g4_. r8 g_> r4 g_- | % 23
+  f4_. r8 f_> r4 f_- | % 24
+  es4_. r8 es_> r4 es_- | % 25
+
+  \repeat unfold 2 { d4_. r r d_- | } % 26 et 27
+
+  fis4_. r r fis_- | % 28
+  fis_. d(_> d8) fis4.(_> | % 29
+  \carre "30"
+  g8) r r4 r2 | % 30
+  
 
   \bar "|."
 
@@ -268,9 +273,9 @@ Tuba = \relative c, { %\transpose c c {
       
            \transpose c c {\Tuba}
         }
-  }
+
   % To create MIDI output, uncomment the following line:
-  % \midi { \tempo 4 = 100 }
+  % \midi { \tempo 4 = 88 }
 
 
 
