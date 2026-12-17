@@ -248,13 +248,14 @@ Tuba = \relative c, {
   \stopStaff
   s2 % Espace vide entre les deux morceaux de portée
   
-  % Force l'affichage de la clé et de l'armure en milieu de ligne
+  % Force l'affichage de la clé et de l'armure identiques en milieu de ligne
+  \set Staff.forceClef = ##t
   \once \override Staff.Clef.break-visibility = #all-visible
   \once \override Staff.KeySignature.break-visibility = #all-visible
   
   \startStaff
-  \clef bass      % <-- Remplacez par votre clé (treble, bass, alto...)
-  \key es \major   % <-- Remplacez par votre tonalité actuelle
+  \clef bass      % <-- Remplacez par votre clé
+  \key es \major   % <-- Remplacez par votre tonalité
 \cadenzaOff
   % ---------------------------------------
 
