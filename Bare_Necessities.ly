@@ -186,7 +186,17 @@ Tuba = \relative c, {
   es_. r bes_. r | % 23
   es_. r g_. ges_. | % 24
   \repeat unfold 2 { f4_. r bes,_. r | } | % 25 e 26
+
   es_. r bes_. r | % 27
+  es_. es_. f_. g_. | % 28
+  \carre "29" aes_.\f r es_. r | % 29
+  aes_. aes_. g_. f_. | % 30
+
+  es_. r bes'_. r | % 31
+  f_. r f_. r | % 32
+  c4^^\f r r2 | % 33
+  c4^^ r r2 | % 34
+  f4^^ r r2 | % 35
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
