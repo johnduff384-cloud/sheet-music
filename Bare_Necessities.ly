@@ -216,7 +216,15 @@ Tuba = \relative c, {
   r g2_> fis4_. | % 47
   g_. f8( es~ es4) es_. | % 48
   f_. es_. f_. es_. | % 49
-  f_. es8(c
+  f_. es8( c~ c4) bes_. | % 50
+
+  es_. r8 bes_- es_- g_> r c_>~| % 51
+  c4 bes_. aes_.  g8( f~ | % 52
+  f2) f2(\< | % 53
+  bes,8^^\f) r r4 r2 | % 54
+  \carre "55"
+  \repeat unfold 2 { es4_. r8 g_>~g4 bes_. |  % 55 et 56
+
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
