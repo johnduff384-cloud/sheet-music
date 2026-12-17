@@ -1,7 +1,7 @@
 \version "2.26.0"
 
 
-  #(set-global-staff-size 16) % Taille globale de la partition, defaut : 20
+  #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
 
 
 \header {
@@ -197,6 +197,17 @@ Tuba = \relative c, {
   c4^^\f r r2 | % 33
   c4^^ r r2 | % 34
   f4^^ r r2 | % 35
+
+  f4^^ r8 bes(_>\> bes4) bes,_. | % 36
+  \carre "37"
+  es_.\mf r g_. r | % 37
+  \repeat unfold 2 { c,_. r g'_. r | } % 38 et 39
+  c,_. c_.\< d_. e_. | % 40
+
+  \carre "41"
+  f_.\f r f_. r | % 41
+  bes_. r bes_. r | % 42
+  es, r c r | % 43
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
