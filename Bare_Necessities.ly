@@ -124,7 +124,11 @@ carre = #(define-music-function (texte) (markup?)
 }
 
 sauts = { % Impose une structure à 5 mesures par ligne.
-  \repeat unfold 16 { s1*5 \break }
+  \repeat unfold 11 { s1*5 \break }
+  s1*4 \break
+  s1*5 \break
+  s1*6 \break
+  \repeat unfold 2 { s1*5 \break }
 }
 
 Tuba = \relative c, {
@@ -211,7 +215,7 @@ Tuba = \relative c, {
   f_. r bes,_. r | % 44
   es_. es_- aes_. aes_- | % 45
 
-  es8^^bes4._>\mf c4_. es_. | % 46
+  es8^^ bes4._>\mf c4_. es_. | % 46
   \carre "47"
   r g2_> fis4_. | % 47
   g_. f8( es~ es4) es_. | % 48
@@ -223,83 +227,36 @@ Tuba = \relative c, {
   f2) f2(\< | % 53
   bes,8^^\f) r r4 r2 | % 54
   \carre "55"
-  \repeat unfold 2 { es4_. r8 g_>~g4 bes_. |  % 55 et 56
+  \repeat unfold 2 { es4_. r8 g_>~g4 bes_. |  }  % 55 et 56
 
+  aes,4_. r8 c_>~c4 es_. | % 57
+  a,4_. r8 c_>~c4 es_. | % 58
+  es_. r c_. r | % 59
 
-%{
-  g'8_\sffz^^ r r4 r2 | % 01
-  \time 2/4
-  r2 | % 02
-  \time 4/4
+  f4_. r8 bes,_>~bes4 d_. | % 60
+  es_. es_- aes_. aes_- | % 61
+  es8_. r r4 r2 | % 62
+  \carre "63"
+  es4_. r c_. r | % 63
+  f4_. r8 bes,_>~bes4 d_. | % 64
 
+  es_. es_- aes_. aes_- | % 65
+  es8_. r r4 r2 | % 66
+   r2 f_>~| % 67
+   f f_> | % 68
+   bes,_> bes_> | % 69
+   bes4 bes c d | % 70
 
-  g8\sffz^^ r r4 r2 | % 03
-  \carre "4"
-  g8_.\mf r r g_. r4 r8 g_. | % 04
-  f_. r r f_. es_. r r4 | \break % 05
+   \carre "71"
+   es\f g aes bes | % 71
+   \repeat unfold 2 {aes c, des d! | % 72 à 75
+   es g aes bes }
 
-
-  \barNumberCheck #06
-  r1 | % 06
-  g8_. r r g_. r4 r8 g_. | % 07
-  f_. r r f_. es_. r r4 | % 08
-  r2 r8 d(_> d16) fis8._> | % 09
-  g8_. r r g_. r4 r8 g_. | % 10
-  f_. r r f_. es_. r r4 | % 11
-  d8_. r r d_. d_. r r4 | % 12
-  fis8_. r r fis_. r d(_> d16) fis8._> \bar "||" \break % 13
-
-
-  \barNumberCheck #14
-  \carre "14"
-  % Affiche : Driving (croche = noire)
-  \tempoEquiv "   Driving" 8 4
-
-
-  g4\f^^ r8 g_> r4 g_- | % 14
-  g4_. r8 g_> r4 g_- | % 15
-  f4_. r8 f_> r4 f_- | % 16
-  ees4_. r8 es_> r4 es_- | % 17
- 
-  g4_. r8 g_> r4 g_- | % 18
-  g4_. r8 g_> r4 g_- | % 19
-  f4_. r8 f_> r4 f_- | % 20
-  ees4_. r8 es_> r4 es_- | % 21
-
-
-  \carre "22"
-  g4^^ r8 g_> r4 g_- | % 22
-  g4_. r8 g_> r4 g_- | % 23
-  f4_. r8 f_> r4 f_- | % 24
-  es4_. r8 es_> r4 es_- | % 25
-
-
-  d4_.\mf\< r r d_- | % 26
-  d4_. r r d_- | % 27
-
-
-  fis4_. r r fis_- | % 28
-  fis_. d(_>\f d8) fis4.(_> \bar "||" \break % 29
-  \carre "30"
-   % Affiche : Hip Hop (noire = croche)
-  \tempoEquiv "    Hip Hop" 4 8
-  g8) r r4 r2 | % 30
-  R1*2 | % 31 et 32
-  r2 r4 fis(_>\f \bar "||" % 33
-  \carre "34"
-  % Affiche : Driving (croche = noire)
-  \tempoEquiv "   Driving" 8 4
-  g8) r g r g r g r | % 34
-  g r g r g^\marcato f4._>| % 35
-  es8 r es r es r es r | % 36
-  es r es r es^^ g4._>| % 37
-  bes8 r bes r f r f r | % 38
-  d r d r bes r bes r | % 39
-  d r d r d r d r | % 40
-  fis r fis r fis r fis r | % 41
-  d\fp\<^^ r d^^ r d^^ r d^^ r | % 42
-  d^^ r d^^ r d^^ d^^ d^^ d^^ | % 43
-  g4^^\ff g^^ r2 \bar "|." % 44
+   aes4. aes8_> r2 | % 76
+   bes4_.\mf r c_. r | % 77
+   f,_. r8 bes_>~\< bes4 d,_. | % 78
+   es^^\f c'8_- bes_> r ges_- f4_. | % 79
+   es^^ r es^^ r \bar "|." % 80
 
 %}
 }
