@@ -267,7 +267,7 @@ Tuba = \relative c, {
     \new Staff = "P1"
      
       <<
-           \transpose c c {\Tuba}
+           \transpose c d {\Tuba}
            \sauts
       >>
         }
