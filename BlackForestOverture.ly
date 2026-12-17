@@ -1,77 +1,60 @@
 \version "2.26.0"
 
-
-
-
-  #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
-
-
-
+  #(set-global-staff-size 18) % Taille globale de la partition, defaut : 20
 
 \header {
-
 
   "id: software" = copisteria
    
   % Au centre : petit titre en haut, gros titre juste en dessous
-  dedication = \markup \column {
+  %{dedication = \markup \column {
     \fontsize #-0.4 \bold { "From THE JUNGLE BOOK" }
     \vspace #0.5 % <-- Ajustez ce chiffre pour plus ou moins d'espace
-  }
+  } %}
   title = \markup \column {
-    \fontsize #2.5 "THE BARE NECESSITIES"
-    \vspace #0.5
+    \fontsize #2.5 "BLACK FOREST OVERTURE"
+    \vspace #1.5
   }
-
-
-
 
    %subtitle = "(Ernesto de la CRUZ)"
 
-
-
-
   % À gauche
- % poet = \markup \fontsize #-0.5 \override #'(baseline-skip . 2) \left-column {
-    %\bold "PART 5"
-    poet = \markup \fontsize #-0.5 \bold { "Tuba Si" \flat }
- % }
-
-
-
-
-
-
-
+ poet = \markup \fontsize #-0.5 \override #'(baseline-skip . 2) \left-column {
+    \bold "PART 5"
+    \fontsize #-0.5 \bold { "Tuba Si b" }
+  }
 
   % À droite sur 3 lignes (uniquement via composer)
   composer = \markup \fontsize #0 \override #'(baseline-skip . 2.2) \right-column {
-    \bold "Words and Music by"
-    \bold "TERRY GILKYSON"
-    \italic"Arranged by Paul MURTHA"
+    \bold "MICHAEL SWEENEY"
+    \bold ""
+    \italic""
   }
 }
 
-
-
-
 % Déclarations globales (en dehors de tout bloc { ... })
-sffz = #(make-dynamic-script "sffz")
+  sffz = #(make-dynamic-script "sffz")
+  % 1. Définir le texte comme une nuance (avant la musique)
+  mpGradCresc = #(make-dynamic-script
+  (markup #:dynamic "             mp" #:normal-text #:italic "  grad. cresc."))
 
+  mpSub = #(make-dynamic-script
+  (markup #:dynamic "mp" #:normal-text #:italic "sub."))
 
+  fRit = #(make-dynamic-script
+  (markup #:dynamic "      f " #:normal-text #:italic "rit."))
+
+  sub = #(make-dynamic-script
+    (markup #:normal-text #:italic "sub."))
+
+  rit = #(make-dynamic-script
+    (markup #:normal-text #:italic "rit."))
 
 
 \paper {
   ragged-bottom = ##f       % Étire toutes les pages complètes (déjà actif par défaut)
   ragged-last-bottom = ##f  % Étire aussi la dernière page jusqu'en bas
 }
-
-
-
-
-
-
-
 
 % 2. Définition de la commande \carre qui prend un texte en paramètre
 carre = #(define-music-function (texte) (markup?)
@@ -116,8 +99,13 @@ carre = #(define-music-function (texte) (markup?)
   \context {
     \Score
     % Ligne supprimée : NonMusicalPaperColumn.line-break-permission = ##f
-    \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
+    \override TextScript.padding = #1 % Espace entre la portée et le texte au dessus
    
+    % Réduit la taille de toutes les nuances
+    \override DynamicText.font-size = #-2
+
+    % Reduit la taille des textes sous la portée.
+    \override TextScript.font-size = #-2
     % Décommentez la ligne suivante pour ajuster la densité (1.2 par défaut) :
     % \override SpacingSpanner.spacing-increment = #1.0
   }
@@ -152,7 +140,8 @@ carre = #(define-music-function (texte) (markup?)
 
 
 sauts = { % Impose une structure à 5 mesures par ligne.
-  \repeat unfold 3 { s1*8 \break }
+  \repeat unfold 2 { s1*8 \break }
+  s1 s2 s2.  s1*5 \break
   s1*9 \break
   s1*6 \break
   s1*8 \break
@@ -170,42 +159,112 @@ Tuba = \relative c, {
   \override Score.MetronomeMark.padding = #2
   \tempo \markup \fontsize #-0.5 \left-column {
   \line { \smaller \general-align #Y #DOWN \note {2} #UP "= 86" }
-  \line {
-    \italic "DIXIELAND SWING"
-    "("
-    \smaller \rhythm { 8[ 8] }
-    "="
-    \smaller \rhythm { \tuplet 3/2 { 4 8 } }
-    ")"
+  \line { \italic "Intensely" }
   }
-}
-
-
-
 
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
   \override MultiMeasureRest.expand-limit = #1
 
-
-
-
   \override DynamicLineSpanner.staff-padding = #4 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
+  f1\p~ | % 01
+  f | % 02
+  des\<~ | % 03
+  des | % 04
+  f1\mpGradCresc~ | % 05
+  f | % 06
+  des~ | % 07
+  des | % 08
 
-  es4_.\f r c_. r | % 01
+  \carre "9"
+  r2^\markup { \bold "Boldly" } es_>\ff | % 09
+  des_> g_> | % 10
+  f1_>\fp\< | % 11
+  f8\ff r r4 r2 | % 12
+  r2 es_> | % 13
+  des_> g_> | % 14
+  a1_>\fp\< | % 15
+  c | % 16
+  r2 es,_>\ff | % 17
+  \time 2/4
+  c_> | % 18
+  \time 3/4
+  des2.\mpSub\< | % 19
+  \time 4/4
+  ges1\fRit \bar "||" % 20
+  f_>\>~^\markup { \bold "Tempo I" } | % 21
+  f | % 22
 
+  \carre "23"
+  f4_.\mp r^\markup { \bold \concat { \musicglyph "scripts.segno" } } f_. f_. | % 23
+  r f_. f_. r | % 24
+  f_. r f_.  f_. | % 25
+  g2\p\< c, | % 26
+  f\mp des | %27
+  c ges' | % 28
+  f bes, | % 29
+  des es | % 30
+  R1*3 |      % Affiche un bâton de pause de 3 mesures (en 4/4)
+
+  c'4\mf\< c8 bes aes4 g | %34
+  \carre"35"
+  f4.\f f8~f4 f | % 35
+  des4. des8~des4 des | % 36
+  bes4. bes8~bes4 bes | % 37
+  g'2 c, | % 38
+  f des | % 39
+
+  c ges' | % 40
+  f bes, | % 41
+  des es | % 42
+  \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+  \once \override Score.RehearsalMark.break-visibility = #begin-of-line-invisible
+  \mark \markup { \fontsize #-3 \bold \concat { "To Coda " \musicglyph "scripts.coda" } }
+  r1 | % 43
+  des2.\mf des4 | % 44
+  es2.\rit es4 | % 45
+  bes'1 | % 46
+  bes,\>\fermata | % 47
+  \carre "48"
+  <>^\markup { \fontsize #1 \bold "Calmly" } R1*5\! |  % 48 à 52    % Affiche un bâton de pause de 3 mesures (en 4/4)
+  g'2\mf bes\> | % 53
+  r2\!  r4 ges\mp( | % 54
+  f1) | % 55
+  r4 ges\<( f des\!) | % 56
+  g2.\> r4\! | % 57
+  \carre "58"
+  r4 ges( f2) | %58
+  d4\<( des2.) | % 59
+  r4\! g2.\mf\> | % 60
+  aes1\mp \bar "||" %61
+  R1*4^\markup { \bold "Tempo I  D.S. al Coda" } |  % 62 à 65
+
+  \bar "||"
 
   % --- Création de la coupure visuelle ---
-  \cadenzaOn
+ \cadenzaOn
   \stopStaff
-  s2 % Espace vide entre les deux morceaux de portée (ajustez s4, s2 ou s1)
+  s2 % Espace vide entre les deux morceaux de portée
+  
+  % Force l'affichage de la clé et de l'armure en milieu de ligne
+  \once \override Staff.Clef.break-visibility = #all-visible
+  \once \override Staff.KeySignature.break-visibility = #all-visible
+  
   \startStaff
-  \cadenzaOff
+  \clef bass      % <-- Remplacez par votre clé (treble, bass, alto...)
+  \key es \major   % <-- Remplacez par votre tonalité actuelle
+\cadenzaOff
   % ---------------------------------------
 
-  \codaMark \default % Affiche le symbole Coda
+  \textMark \markup {
+  \vcenter \musicglyph "scripts.coda"
+  \hspace #0.5
+  \vcenter \bold "Coda"
+  }
+
+   r1 | % 66
  %{ f_. r8 bes,(_> bes4) d_.| % 02
   es_. es_- aes_. aes _- | % 03
   es8^^ r r4 r2 | % 04
@@ -319,7 +378,7 @@ Tuba = \relative c, {
    es^^ r es^^ r \bar "|." % 80
 
 
-%}
+ %}
 }
 
 
