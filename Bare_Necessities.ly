@@ -1,7 +1,7 @@
 \version "2.26.0"
 
 
-  #(set-global-staff-size 18) % Taille globale de la partition, defaut : 20
+  #(set-global-staff-size 16) % Taille globale de la partition, defaut : 20
 
 
 \header {
@@ -123,8 +123,8 @@ carre = #(define-music-function (texte) (markup?)
   }
 }
 
-sauts = {
-  \repeat unfold 4 { s1*5 \break }
+sauts = { % Impose une structure à 5 mesures par ligne.
+  \repeat unfold 16 { s1*5 \break }
 }
 
 Tuba = \relative c, {
@@ -180,6 +180,13 @@ Tuba = \relative c, {
   f,_. r bes,_. d_. | % 18
   es-. r aes_. aes_- | % 19
   es8_. r r4 r2 | % 20
+
+  \carre "21"
+  \repeat unfold 2 { f4_. r bes,_. r | } | % 21 e 22
+  es_. r bes_. r | % 23
+  es_. r g_. ges_. | % 24
+  \repeat unfold 2 { f4_. r bes,_. r | } | % 25 e 26
+  es_. r bes_. r | % 27
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
