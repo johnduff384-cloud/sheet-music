@@ -122,6 +122,11 @@ carre = #(define-music-function (texte) (markup?)
                    1 1 #t)))))) % #t = remplit la forme en noir
   }
 }
+
+sauts = {
+  \repeat unfold 4 { s1*5 \break }
+}
+
 Tuba = \relative c, {
   \override Staff.Clef.full-size-change = ##t
   \clef bass
@@ -155,24 +160,26 @@ Tuba = \relative c, {
   es_. es_- aes_. aes _- | % 03
   es8^^ r r4 r2 | % 04
   \carre "5"
-  es4_.\mf r bes_. r | \break % 05
+  es4_.\mf r bes_. r | % 05
   
   es_. es_. f_. g_. | % 06
   aes_. r es_. r | % 07
   aes_. aes_. g_. f_. | % 08
   es_. r es_. r | % 09
-  c_. r  d_. e_. | \break % 10
+  c_. r  d_. e_. |  % 10
 
   f_. r f_.r | % 11
   bes_. aes_. g_. f_. | % 12
   \carre "13"
   es4_. r bes_. r | % 13
   es_. es_. f_. g_. | % 14
-  aes_. r es_. r | \break % 15
+  aes_. r es_. r |  % 15
 
-  a r a r | % 16
-  bes r c r | % 17
-  
+  a_. r a_. r | % 16
+  bes_. r c_. r | % 17
+  f,_. r bes,_. d_. | % 18
+  es-. r aes_. aes_- | % 19
+  es8_. r r4 r2 | % 20
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
@@ -257,7 +264,10 @@ Tuba = \relative c, {
 \score {
     \new Staff = "P1"
      
+      <<
            \transpose c c {\Tuba}
+           \sauts
+      >>
         }
 
 
