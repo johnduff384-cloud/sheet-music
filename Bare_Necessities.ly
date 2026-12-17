@@ -168,7 +168,11 @@ Tuba = \relative c, {
   \carre "13"
   es4_. r bes_. r | % 13
   es_. es_. f_. g_. | % 14
-  aes_. r es_. r | \break % 07
+  aes_. r es_. r | \break % 15
+
+  a r a r | % 16
+  bes r c r | % 17
+  
 
 %{
   g'8_\sffz^^ r r4 r2 | % 01
