@@ -60,8 +60,10 @@ tubaNotes = \relative f, {
   bes f' | bes, f' | bes, f' | bes, f' | f c | f c | f c | f c | \pageBreak
   g' c, | g' c, | g' c, | g' c, | f c | f8 c d e | f4 c | f8 f g a |  \break
   \textMark "Thème"
-  \leTheme
+  \leTheme {
    \transpose  d g {d4 d8. e16 | f2~ | f8 f f e | g f e d | }
+   }
+
     a2~ | a8 bes c d | c8 c c b | d c bes a | \break
     
      % Accord final
