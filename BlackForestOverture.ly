@@ -139,15 +139,17 @@ carre = #(define-music-function (texte) (markup?)
 }
 
 
-sauts = { % Impose une structure à 5 mesures par ligne.
-  \repeat unfold 2 { s1*8 \break }
-  s1 s2 s2.  s1*5 \break
-  s1*9 \break
-  s1*6 \break
-  s1*8 \break
-  s1*12 \break
-  \repeat unfold 2 { s1*7 \break }
+sauts = {
+  \repeat unfold 2 { s1*8 \break } % Mesures 1 à 16
+  s1 s2 s2. s1*5 \break            % Mesures 17 à 24
+  s1*9 \break                      % Mesures 25 à 33
+  s1*6 \break                      % Mesures 34 à 39
+  s1*8 \break                      % Mesures 40 à 47
+  s1*12 \break                     % Mesures 48 à 59
+  s1*6 s2 s1*4 \break              % Mesures 63 à 69 + espace Coda (s2) + Mesures 66 à 72
+  s1*9				   % Mesures 70 à 78
 }
+
 
 
 Tuba = \relative c, {
@@ -240,7 +242,6 @@ Tuba = \relative c, {
   r4\! g2.\mf\> | % 60
   aes1\mp \bar "||" %61
   R1*4^\markup { \bold "Tempo I  D.S. al Coda" } |  % 62 à 65
-
   \bar "||"
 
   % --- Création de la coupure visuelle ---
@@ -257,6 +258,7 @@ Tuba = \relative c, {
   \clef bass      % <-- Remplacez par votre clé
   \key es \major   % <-- Remplacez par votre tonalité
 \cadenzaOff
+\set Timing.measurePosition = #(ly:make-moment 0/4) % <-- Ligne indispensable manquante
   % ---------------------------------------
 
   \textMark \markup {
@@ -265,138 +267,29 @@ Tuba = \relative c, {
   \vcenter \bold "Coda"
   }
 
-   r1 | % 66
- %{ f_. r8 bes,(_> bes4) d_.| % 02
-  es_. es_- aes_. aes _- | % 03
-  es8^^ r r4 r2 | % 04
-  \carre "5"
-  es4_.\mf r bes_. r | % 05
- 
-  es_. es_. f_. g_. | % 06
-  aes_. r es_. r | % 07
-  aes_. aes_. g_. f_. | % 08
-  es_. r es_. r | % 09
-  c_. r  d_. e_. |  % 10
-
-
-  f_. r f_.r | % 11
-  bes_. aes_. g_. f_. | % 12
-  \carre "13"
-  es4_. r bes_. r | % 13
-  es_. es_. f_. g_. | % 14
-  aes_. r es_. r |  % 15
-
-
-  a_. r a_. r | % 16
-  bes_. r c_. r | % 17
-  f,_. r bes,_. d_. | % 18
-  es-. r aes_. aes_- | % 19
-  es8_. r r4 r2 | % 20
-
-
-  \carre "21"
-  \repeat unfold 2 { f4_. r bes,_. r | } | % 21 e 22
-  es_. r bes_. r | % 23
-  es_. r g_. ges_. | % 24
-  \repeat unfold 2 { f4_. r bes,_. r | } | % 25 e 26
-
-
-  es_. r bes_. r | % 27
-  es_. es_. f_. g_. | % 28
-  \carre "29" aes_.\f r es_. r | % 29
-  aes_. aes_. g_. f_. | % 30
-
-
-  es_. r bes'_. r | % 31
-  f_. r f_. r | % 32
-  c4^^\f r r2 | % 33
-  c4^^ r r2 | % 34
-  f4^^ r r2 | % 35
-
-
-  f4^^ r8 bes(_>\> bes4) bes,_. | % 36
-  \carre "37"
-  es_.\mf r g_. r | % 37
-  \repeat unfold 2 { c,_. r g'_. r | } % 38 et 39
-  c,_. c_.\< d_. e_. | % 40
-
-
-  \carre "41"
-  f_.\f r f_. r | % 41
-  bes_. r bes_. r | % 42
-  es,_. r c_. r | % 43
-  f_. r bes,_. r | % 44
-  es_. es_- aes_. aes_- | % 45
-
-
-  es8^^ bes4._>\mf c4_. es_. | % 46
-  \carre "47"
-  r g2_> fis4_. | % 47
-  g_. f8( es~ es4) es_. | % 48
-  f_. es_. f_. es_. | % 49
-  f_. es8( c~ c4) bes_. | % 50
-
-
-  es_. r8 bes_- es_- g_> r c_>~| % 51
-  c4 bes_. aes_.  g8( f~ | % 52
-  f2) f2(\< | % 53
-  bes,8^^\f) r r4 r2 | % 54
-  \carre "55"
-  \repeat unfold 2 { es4_. r8 g_>~g4 bes_. |  }  % 55 et 56
-
-
-  aes,4_. r8 c_>~c4 es_. | % 57
-  a,4_. r8 c_>~c4 es_. | % 58
-  es_. r c_. r | % 59
-
-
-  f4_. r8 bes,_>~bes4 d_. | % 60
-  es_. es_- aes_. aes_- | % 61
-  es8_. r r4 r2 | % 62
-  \carre "63"
-  es4_. r c_. r | % 63
-  f4_. r8 bes,_>~bes4 d_. | % 64
-
-
-  es_. es_- aes_. aes_- | % 65
-  es8_. r r4 r2 | % 66
-   r2 f_>~| % 67
-   f f_> | % 68
-   bes,_> bes_> | % 69
-   bes4 bes c d | % 70
-
-
-   \carre "71"
-   es\f g aes bes | % 71
-   \repeat unfold 2 {aes c, des d! | % 72 à 75
-   es g aes bes }
-
-
-   aes4. aes8_> r2 | % 76
-   bes4_.\mf r c_. r | % 77
-   f,_. r8 bes_>~\< bes4 d,_. | % 78
-   es^^\f c'8_- bes_> r ges_- f4_. | % 79
-   es^^ r es^^ r \bar "|." % 80
-
-
- %}
+  r1 | % 66
+  d,1\f_> | % 67
+  r1 | % 68
+  des1_> | % 69
+  \carre "70"
+  R1*3 | % 70 à 72
+  c4\f\< f f g8 aes | % 73
+  bes1\ff | % 74
+  g | % 75
+  r4 f2.\p\<~ | % 76
+  f1~ | % 77
+  f8\ff r r4 r2 \bar "|." % 78
 }
-
-
-
 
 % The score definition
 \score {
     \new Staff = "P1"
      
       <<
-           \transpose c c {\Tuba}
+           \transpose c d {\Tuba}
            \sauts
       >>
         }
-
-
-
 
   % To create MIDI output, uncomment the following line:
   % \midi { \tempo 4 = 88 }
