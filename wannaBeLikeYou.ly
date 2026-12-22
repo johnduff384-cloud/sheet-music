@@ -152,6 +152,12 @@ sauts = {
   s4
   s1*4 \break
   \repeat unfold 9 { s1*5 \break }
+  s1*10 \break
+  s1*13 \break
+  s1*12 \break
+  s1*4 \break
+  s1*4 \break
+  s1*5 \break
 }
 
 Tuba = \relative c, {
@@ -233,6 +239,28 @@ Tuba = \relative c, {
   \repeat unfold 3 {g4_. r r d_. | } % 45 à 47
   g4_. r8 d8_>~ d4 d | % 48
   g4^^ r r2 | % 49
+
+  R1*6 | % 50 à 55
+  r2 r4 d_.\f | % 56
+  \carre "57"
+  bes'8_- bes_. r  bes_-a4_. a_. | % 57
+  g_. g_. d2_> | % 58
+  d4_. d_. g8_- d_. r fis_> | % 59
+
+  r2 r4 d^^ | % 60
+  R1*3 | % 61 à 63
+  g4_.\mf r f2_>\f | % 64
+  \carre "65"
+  bes,4_. bes_. f'4. bes,8_>
+  R1*7 | % 66 à 72
+
+  \carre "73"
+  R1*8 | %73 à 80
+  \carre "81"
+  bes'4_.\mf r f2_> | % 81
+  bes4_. bes_. f2_> | % 82
+  bes4_. r f2_> | % 83
+  bes4_. r8 f_>~ f4 f_. | % 84
 
 %{
   aes'1\f | % 01
