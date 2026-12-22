@@ -116,7 +116,7 @@ carre = #(define-music-function (texte) (markup?)
     \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
     \override MultiMeasureRest.minimum-length = #10
    
-    \override NonMusicalPaperColumn.line-break-permission = ##f
+    %\override NonMusicalPaperColumn.line-break-permission = ##f
     \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
 
     \override DynamicText.font-size = #-1.5 % Taille des nuances
@@ -251,7 +251,7 @@ Tuba = \relative c, {
   R1*3 | % 61 à 63
   g4_.\mf r f2_>\f | % 64
   \carre "65"
-  bes,4_. bes_. f'4. bes,8_>
+  bes,4_. bes_. f'4. bes,8_> | % 65
   R1*7 | % 66 à 72
 
   \carre "73"
@@ -261,6 +261,29 @@ Tuba = \relative c, {
   bes4_. bes_. f2_> | % 82
   bes4_. r f2_> | % 83
   bes4_. r8 f_>~ f4 f_. | % 84
+
+  bes4_.\mf r f2_> | % 85
+  bes4_. bes_. f2_> | % 86
+  bes4_. r f2_> | % 87
+  bes4_. r8 d^>~ d2^\markup { 
+    \hspace #-7 
+    \general-align #Y #CENTER \bold "D.S. Al Coda"
+  } \bar "||" % 88
+
+   bes4_.\f^\markup { 
+    \hspace #-7
+    \general-align #Y #CENTER \musicglyph "scripts.coda" 
+    \general-align #Y #CENTER \bold "Coda"
+  } r f2_> | % 89
+  bes4_. bes_. f2_> | % 90
+  bes4_. r f2_> | % 91
+  bes4_. r8 f_>~ f4 f_. | % 92
+
+  bes4_.\mf r f2_> | % 93
+  bes4_. bes_. f2_> | % 94
+  bes4_. r f2_> | % 95
+  bes4_. r8 d^>~ d2 | % 96
+  g,4^^ r4 r2 \bar "|."
 
 %{
   aes'1\f | % 01
@@ -385,7 +408,7 @@ Tuba = \relative c, {
 \score {
     \new Staff = "P1"
       <<
-        \transpose c c {\Tuba}
+        \transpose c d {\Tuba}
         \sauts
       >>
   }
