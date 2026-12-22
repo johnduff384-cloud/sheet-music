@@ -8,15 +8,18 @@
    
   % Au centre : petit titre en haut, gros titre juste en dessous
   dedication = \markup \column {
-    \fontsize #-0.4 "From Walt Disney's THE JUNGLE BOOK"
-    \vspace #0.5 % <-- Ajustez ce chiffre pour plus ou moins d'espace
+    \fontsize #-0.8 "From Walt Disney's THE JUNGLE BOOK"
+    \vspace #0.2 % <-- Ajustez ce chiffre pour plus ou moins d'espace
   }
   title = \markup \column {
     \fontsize #2.5 "I WAN'NA BE LIKE YOU"
-    \vspace #0.5
+    \vspace #00.5
   }
 
-  subtitle = "(The Monkey Song)"
+  subtitle = \markup \column {
+    "(The Monkey Song)"
+    \vspace #0.8
+  }
 
   % À gauche
  % poet = \markup \fontsize #-0.5 \override #'(baseline-skip . 2) \left-column {
@@ -27,9 +30,12 @@
   % À droite sur 3 lignes (uniquement via composer)
   composer = \markup \fontsize #0 \override #'(baseline-skip . 2.2) \right-column {
     \bold "Words and Music by RICHARD M. SHERMAN"
+    \vspace #0.1
     \bold "and ROBERT B. SHERMAN"
-    \italic"Arranged by JOHNNIE VINSON"
+    \vspace #0.2
   }
+
+  arranger = \markup \italic "Arranged by JOHN BERRY" % S'affiche en haut à droite, sous le compositeur
 }
 
 \paper {
@@ -110,18 +116,44 @@ carre = #(define-music-function (texte) (markup?)
     \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
     \override MultiMeasureRest.minimum-length = #10
    
-   % Aplatit réellement la courbe (défaut : 1.0 -> passez à 0.4 ou 0.5)
-    \override Tie.details.height-limit = #0.4
-    % Rapproche les pointes de la liaison des têtes de notes
-    \override Tie.details.note-head-gap = #2.1
-    % Réduit l'écartement vertical par rapport à l'axe de la note
-    \override Tie.details.outer-tie-vertical-distance-symmetry-penalty-factor = #-3
-
-
     \override NonMusicalPaperColumn.line-break-permission = ##f
     \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
+
+    \override DynamicText.font-size = #-1.5 % Taille des nuances
   }
+
+   \context {
+    \Voice
+    \override Script.before-line-breaking =
+    #(lambda (grob)
+       (let ((type (ly:event-property (event-cause grob) 'articulation-type)))
+         (if (member type '(marcato "marcato"))
+             (begin
+               (ly:grob-set-property! grob 'direction UP)
+               (ly:grob-set-property! grob 'outside-staff-priority 450)
+               (ly:grob-set-property! grob 'staff-padding 1.5)
+               (ly:grob-set-property! grob 'stencil
+                 (make-path-stencil
+                   '(moveto -0.52 0.0   ; Bas gauche extérieur (largeur totale)
+                     lineto -0.05 1.5  ; Sommet gauche (pointe supérieure)
+                     lineto  0.07 1.5  ; Sommet droit (épaisseur de la pointe)
+                     lineto  0.52 0.0   ; Bas droite extérieur
+                     lineto  0.26 0.0   ; Bas droite intérieur -> branche droite ÉPAISSE (0.25)
+                     lineto  -0.07 1.15  ; Creux intérieur du V
+                     lineto -0.44 0.0   ; Bas gauche intérieur -> branche gauche FINE (0.14)
+                     closepath)
+                   0.02  ; Léger lissage des angles (0 = angles ultra-piquants)
+                   1 1 #t)))))) % #t = remplit la forme en noir
+  }
+
 }
+
+sauts = {
+  s4
+  s1*4 \break
+  \repeat unfold 9 { s1*5 \break }
+}
+
 Tuba = \relative c, {
   \override Staff.Clef.full-size-change = ##t
   \clef bass
@@ -137,11 +169,70 @@ Tuba = \relative c, {
   \autoBeamOn
 
 
-  \override DynamicLineSpanner.staff-padding = #5 % Ecart note - nuance
+  \override DynamicLineSpanner.staff-padding = #3.5 % Ecart note - nuance
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
   \partial 4
   f4_.\mf | % 00
+  bes_. r f2_> | % 01
+  bes4_.  bes_. f2_> |% 02
+  bes4_. r f2_> | % 03
+  bes4_. r8 f8_>~ f4 f_.\f | % 04
+  
+  bes_. r f2_> | % 05
+  bes4_.  bes_. f2_> |% 06
+  bes4_. r f2_> | % 07
+  bes4_. r8 d8->~d2 | % 08
+  g,4^^ r d2_> | % 09
+
+  g4_. g_. d2_> | % 10
+  g4_._\markup { \fontsize #-1.5 \bold "Dim. Poco a Poco" } r d2_> | % 11
+  g4_. r8 d8_>~ d4 d_. | % 12
+  \carre "13"
+  g4.\mf^\markup { \hspace #2.4 \musicglyph "scripts.segno" } d8~ d2 | % 13
+  g4. d8_>~ d2 | % 14
+
+  g4. d8_>~ d2 | % 15
+  \repeat unfold 3 { d4. a'8~ a2 | } % 16 à 18
+  d,4. d8~ d2 | % 19
+
+  g4. d8~ d4 d_. | % 20
+  \carre "21"
+  \repeat unfold 3 { g4. d8~ d2 | } % 21 à 23
+  \repeat unfold 3 { d4. a'8~ a2 | } % 24 à 26
+
+  d,4. d8~ d2 | % 27
+  g4_. g_. f2\f | % 28
+  \carre "29"
+  bes4_.  bes_. f2 |% 29
+
+  bes4_. r bes2 | % 30
+  g4_. g_. d'2 | % 31
+  g,4_. r g2 | % 32
+  c4_. c_. g2 | % 33
+  c4_. r f,4. r8 | % 34
+
+  bes4 bes_. f4. r8 | % 35
+  r1 | % 36
+  \carre "37"
+  bes4^^  bes_. f2 |% 37
+  bes4_. r bes2 | % 38
+  g4_. g_. d'2 | % 39
+
+  g,4_. r g2 | % 40
+  c4_. c_. g2 | % 41
+  c4_. r f,2 | % 42
+  bes4^^ bes_. f4. bes8_> | % 43
+  r2 r4 f4_.\mf^\markup { 
+    \hspace #-7 
+    \general-align #Y #CENTER \bold "To Coda"
+    \general-align #Y #CENTER \musicglyph "scripts.coda" 
+  } | % 44
+
+  \carre "45"
+  \repeat unfold 3 {g4_. r r d_. | } % 45 à 47
+  g4_. r8 d8_>~ d4 d | % 48
+  g4^^ r r2 | % 49
 
 %{
   aes'1\f | % 01
@@ -265,8 +356,10 @@ Tuba = \relative c, {
 % The score definition
 \score {
     \new Staff = "P1"
-     
-           \transpose c c {\Tuba}
+      <<
+        \transpose c c {\Tuba}
+        \sauts
+      >>
   }
   % To create MIDI output, uncomment the following line:
   % \midi { \tempo 4 = 100 }
