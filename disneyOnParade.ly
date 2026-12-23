@@ -108,7 +108,7 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
               \box \fontsize #-2 #texte
             }
             \hspace #0.5
-            #texte-suite
+            \fontsize #-3 \concat { "\"" #texte-suite "\"" } % <-- Ajoutez \fontsize ici (ex: -2 ou -3)
           }
         }
       }
@@ -120,7 +120,7 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
 \layout {
   \context {
     \Staff
-    printKeyCancellation = ##f
+    printKeyCancellation = ##t
    
     % Éloigne les nuances des notes graves/liaisons (défaut : 0.6)
     \override DynamicLineSpanner.padding = #0.6
@@ -180,15 +180,13 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
 
 
 sauts = {
-  s4
-  s1*4 \break
-  \repeat unfold 9 { s1*5 \break }
-  s1*10 \break
-  s1*13 \break
-  s1*12 \break
-  s1*4 \break
-  s1*4 \break
-  s1*5 \break
+  s2.*7 \break
+  s2.*7 \break
+  \repeat unfold 6 { s2.*6 \break }
+  \repeat unfold 2 { s2.*7 \break }
+  \repeat unfold 2 { s2.*6 \break }
+  s2.*7 \break
+  s2.*6 \break
 }
 
 
@@ -201,7 +199,7 @@ Tuba = \relative c, {
   \override Score.MetronomeMark.padding = #2
   \tempo \markup \fontsize #-0.5 \left-column {
     \line { \smaller \general-align #Y #DOWN \note {2} #UP "= 80" }
-    \italic "Moderate Latin"
+    \italic "March Tempo"
   }
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
@@ -216,7 +214,98 @@ Tuba = \relative c, {
   r2. | %01
   r4. c4\f^^ c8_. | % 02
   c2._>~ | % 03
-  c4. ges'
+  c4. ges' | % 04
+  \carre "5"
+
+  % Partie commune avant la reprise
+  \repeat volta 2 {
+    f4^^ r8 c4_. r8 | % 05
+    d4_. r8 e4_. r8 | % 06
+    f4_.\> r8 c4_. r8 | % 07
+    d4_. r8 e4_. r8 | % 08
+    \carreTexte "9" "Mickey Mouse March"
+    f4_.\mf r8 r4. | % 09
+    d4_. r8 r4. | % 10
+    g4_. r8 g4_. r8 | % 11
+    c,4. c8 d e | % 12
+    f4_. r8 a4._> | % 13
+    bes4_. r8 g4._> | % 14
+
+    c,4_. r8 c4_. r8 | % 15
+    f4_. r8 g4._>\f \bar "||" % 16
+    \carre "17"
+    \key aes \major
+    aes?4_.\mf r8 g4_. r8 | % 17
+    f4_. r8 es4_. r8 | % 18
+    d4_. r8 bes4_. r8 | % 19
+    es4_. r8 es4. | % 20
+    aes4_. r8 c,4 _. r8 | % 21
+    des?4_. r8 bes4_. r8 | % 22
+    es4_. r8 es4_. r8 | % 23
+    aes4_. r8 aes4^^\f aes8^^ | % 24
+    \carre "25"
+    f2._>~ | % 25
+    f4. aes4^^ aes8^^ | % 26
+
+    es2._>~ |% 27
+    es | % 28
+    bes'\mf | % 29
+    f4. e | % 30
+    es!_>\< e!_> | % 31
+    f4^^ r8\! f4._>\f | % 32
+
+    \key bes \major
+    \carre "33"
+    bes4_. r8 f?4_. r8 | % 33
+    g4_. r8 f4_. r8 | % 34
+    c4_. r8 c4_. r8 | % 35
+    f4_. r8  f8 g a | % 36
+    bes4_. r8 d,4_. r8 | % 37
+    es4_. r8 c4_. r8 | % 38
+  }
+  % Boîtes 1 et 2
+  \alternative {
+    { 
+      % Cadre 1 (se joue la première fois, puis renvoie au début)
+      f4_. r8 f4_. r8 | % 39
+      bes,4_. r8 c4._> | % 40
+    }
+    { 
+      % Cadre 2 (se joue la deuxième fois, puis continue le morceau)
+      f4^^ r8 f4._>~ | % 41
+    }
+  }
+
+  % suite du Morceau
+  f f_> | % 42
+  f_> c' | % 43
+  % Deux duolets de croches dans la même mesure (4 croches au total)
+  \tuplet 2/3 { bes8\> aes } \tuplet 2/3 { g f } \bar "||" % 44
+
+  \key es \major
+  \time 2/4
+
+  \repeat volta 2 {
+    \carreTexte "45" "SuperCaliFragilisticExpialidocious"
+    es\mf-\tweak Y-offset #6.3 ^\markup \bold "Same Tempo" r bes' r | % 45
+    es\mf-\tweak r bes' r | % 46
+  }
+  % Boîtes 1 et 2
+  \alternative {
+    { 
+      % Cadre 1 (se joue la première fois, puis renvoie au début)
+      
+      
+    }
+    { 
+      % Cadre 2 (se joue la deuxième fois, puis continue le morceau)
+      
+      
+    }
+  }
+
+  % suite du Morceau
+
   %{
     \partial 4
     f4_.\mf | % 00
@@ -350,7 +439,7 @@ Tuba = \relative c, {
     \new Staff = "P1"
       <<
         \transpose c c {\Tuba}
-        %\sauts
+        \sauts
       >>
   }
   % To create MIDI output, uncomment the following line:
