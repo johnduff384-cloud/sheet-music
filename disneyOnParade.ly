@@ -1,6 +1,6 @@
 \version "2.26.0"
 
-  #(set-global-staff-size 19) % Taille globale de la partition, defaut : 20
+  #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
 
 \header {
    
@@ -498,8 +498,8 @@ Tuba = \relative c, {
 \score {
     \new Staff = "P1"
       <<
-        \transpose c c {\Tuba}
-        %\sauts
+        \transpose c d {\Tuba}
+        \sauts
       >>
   }
   % To create MIDI output, uncomment the following line:
