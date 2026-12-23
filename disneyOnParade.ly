@@ -360,7 +360,11 @@ Tuba = \relative c, {
 
   \carre "84"
   R2*2 | % 84 et 85
-  r4 r8 <\tweak font-size -3 d, d'>8\ff~   % Le ré (note du bas) est plus petit, le ré reste normal
+  r4 r8 <\tweak font-size -3 d, d'>8\ff(   % Le ré (note du bas) est plus petit, le ré reste normal
+  <\tweak font-size -3 es es'>8_.)   % Le ré (note du bas) est plus petit, le ré reste normal
+    a( bes_.) e,( | % 87
+  es) r r4 | % 88
+  es8^^ r r4 \bar "|." % 88
 
   %{
     \partial 4
@@ -495,7 +499,7 @@ Tuba = \relative c, {
     \new Staff = "P1"
       <<
         \transpose c c {\Tuba}
-        \sauts
+        %\sauts
       >>
   }
   % To create MIDI output, uncomment the following line:
