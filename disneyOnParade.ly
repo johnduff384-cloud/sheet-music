@@ -491,9 +491,6 @@ Tuba = \relative c, {
 
 }
 
-
-
-
 % The score definition
 \score {
     \new Staff = "P1"
