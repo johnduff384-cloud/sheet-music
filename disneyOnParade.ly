@@ -1,6 +1,6 @@
 \version "2.26.0"
 
-  #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
+  #(set-global-staff-size 19) % Taille globale de la partition, defaut : 20
 
 \header {
    
@@ -124,6 +124,7 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
    
     % Éloigne les nuances des notes graves/liaisons (défaut : 0.6)
     \override DynamicLineSpanner.padding = #0.6
+    
   }
   \context {
     \Score
@@ -143,9 +144,13 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
     \override MultiMeasureRest.springs-and-rods = #ly:spanner::set-spacing-rods
     \override MultiMeasureRest.minimum-length = #10
    
-    %\override NonMusicalPaperColumn.line-break-permission = ##f
     \override TextScript.padding = #2 % Espace entre la portée et le texte au dessus
 
+    % 1. Monte le trait horizontal vers le haut (2e chiffre = hauteur verticale, ex: 2.5)
+    \override VoltaBracketSpanner.extra-offset = #'(0 . 2.5)
+
+    % 2. Rallonge les traits verticaux vers le bas (défaut : 2.0 -> mets 4.5 pour compenser la montée)
+    \override VoltaBracket.edge-height = #'(4.5 . 4.5)
 
     \override DynamicText.font-size = #-1.5 % Taille des nuances
   }
@@ -182,11 +187,12 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
 sauts = {
   s2.*7 \break
   s2.*7 \break
-  \repeat unfold 6 { s2.*6 \break }
-  \repeat unfold 2 { s2.*7 \break }
-  \repeat unfold 2 { s2.*6 \break }
-  s2.*7 \break
-  s2.*6 \break
+  \repeat unfold 5 { s2.*6 \break }
+  s2*6 \break
+  \repeat unfold 2 { s2*7 \break }
+  \repeat unfold 2 { s2*6 \break }
+  s2*7 \break
+  s2*6 \break
 }
 
 
@@ -287,24 +293,74 @@ Tuba = \relative c, {
 
   \repeat volta 2 {
     \carreTexte "45" "SuperCaliFragilisticExpialidocious"
-    es\mf-\tweak Y-offset #6.3 ^\markup \bold "Same Tempo" r bes' r | % 45
-    es,\ r bes' r | % 46
+    es\mf-\tweak Y-offset #6.5 ^\markup \bold "Same Tempo" r bes' r | % 45
+    es, r bes' r | % 46
+    es, r e r | % 47
+    f r bes, d | % 48
+    \repeat unfold 3 { f r bes r | } % 49 à 51
+
+    es d c bes | % 52
+    \carre "53"
+    \repeat unfold 2 { es, r bes' r | } % 53 et 54
+    es, r g r | % 55
+    aes g f es | % 56
+    aes r a r | %57
+
+    bes r bes r | % 58
+     bes aes? g f | % 59
   }
   % Boîtes 1 et 2
   \alternative {
-    { 
-      % Cadre 1 (se joue la première fois, puis renvoie au début)
-      
-      
+    { % Cadre 1 (se joue la première fois, puis renvoie au début)
+      es4_- es8_. r | % 60
+      es_. r e4_> | % 61
+      f8 bes, c d | % 62
+      es?_. r e4_> | % 63
+      f8 r bes4_>\f | % 64
     }
-    { 
-      % Cadre 2 (se joue la deuxième fois, puis continue le morceau)
-      
-      
+    { % Cadre 2 (se joue la deuxième fois, puis continue le morceau)
+      es,8_. r r4 | % 65      
     }
   }
 
   % suite du Morceau
+
+  \repeat volta 2 {
+    \carreTexte "66" "Zip-A-Dee-Doo-Dah"
+   bes8\f c d es | % 66
+   f e f d | % 67
+    es!8. f16 g8 aes | % 68
+    bes <c,_> c'>4 <c_. c'>8 | % 69
+    f_.^^ r r4 | % 70
+
+    r r8 f^^ | % 71
+    bes2_> | % 72
+    bes8 b c bes | % 73
+    \carre "74"
+    es,8 r bes' r | % 74
+    es, r a r | % 75
+    aes! r aes r| % 76
+     g r c, r | % 77
+     f r a r | % 78
+     bes r c r | % 79
+  }
+  % Boîtes 1 et 2
+  \alternative {
+    { % Cadre 1 (se joue la première fois, puis renvoie au début)
+      f, r bes es,^^ | % 80
+      r2 | % 81
+    }
+    { % Cadre 2 (se joue la deuxième fois, puis continue le morceau)
+      bes'8^^ r bes4_>~   | % 82
+    }
+  }
+
+  % suite du Morceau
+  bes bes_> | % 83
+
+  \carre "84"
+  R2*2 | % 84 et 85
+  r4 r8
 
   %{
     \partial 4
