@@ -360,7 +360,7 @@ Tuba = \relative c, {
 
   \carre "84"
   R2*2 | % 84 et 85
-  r4 r8
+  r4 r8 <\tweak font-size -3 d, d'>8\ff~   % Le ré (note du bas) est plus petit, le ré reste normal
 
   %{
     \partial 4
