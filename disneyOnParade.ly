@@ -288,7 +288,7 @@ Tuba = \relative c, {
   \repeat volta 2 {
     \carreTexte "45" "SuperCaliFragilisticExpialidocious"
     es\mf-\tweak Y-offset #6.3 ^\markup \bold "Same Tempo" r bes' r | % 45
-    es\mf-\tweak r bes' r | % 46
+    es,\ r bes' r | % 46
   }
   % Boîtes 1 et 2
   \alternative {
