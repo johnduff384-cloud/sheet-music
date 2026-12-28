@@ -15,22 +15,24 @@
 
 
   title = \markup \column {
-    \fontsize #2.5 "DISNEY ON PARADE"
+    \fontsize #2.5 "APASIONADO"
     \vspace #00.5
   }
 
 
-  subtitle = \markup \column {
+  %{subtitle = \markup \column {
     "(The Monkey Song)"
     \vspace #0.8
   }
+  %}
 
 
   % À gauche
   poet = \markup \fontsize #-0.5 \override #'(baseline-skip . 2) \left-column {
-    \bold "PART 5"
+    
     \vspace #0.1
     \fontsize #-0.5 \bold { "Tuba Si b" }
+    \italic "Depuis Trbn en Ut"
   }
 
 
@@ -46,7 +48,7 @@
 %}
 
 
-  arranger = \markup \bold "Arranged by JOHNNIE VINSON" % S'affiche en haut à droite, sous le compositeur
+  arranger = \markup \bold "Salvatore Nogara" % S'affiche en haut à droite, sous le compositeur
 }
 
 
@@ -217,12 +219,22 @@ sauts = {
   s1*5 \break
   \repeat unfold 4 { s1*6 \break }
   s1*5 \break
+  s1*9 \break
+  s1*8 \break
+  s1*6 \break
+  s1*6 \break
+  s1*5 \break
+  s1*9 \break
+  s1*9 \break
+  s1*6 \break
+  s1*6 \break
+  s1*7 \break
 }
 
 
 
 
-Tuba = \relative c, {
+Tuba = \relative c, { % Partie de trombone en ut
   \override Staff.Clef.full-size-change = ##t
   \clef bass
   \key es \major
@@ -231,7 +243,7 @@ Tuba = \relative c, {
   \override Score.MetronomeMark.padding = #2
   \tempo \markup \fontsize #-0.5 \left-column {
     \line { \smaller \general-align #Y #DOWN \note {4} #UP "= 112" }
-    \italic "March Tempo"
+    \italic "Tango"
   }
   \compressEmptyMeasures % Regroupe les mesures vides consécutives
   \autoBeamOn
@@ -244,6 +256,13 @@ Tuba = \relative c, {
   % Par celle-ci (qui écarte la nuance de la NOTE grave) :
   \override DynamicLineSpanner.padding = #1.5
   \override Script.padding = #0.6 % Ecarte les points des staccati.
+
+  g8'\mf r r g r4 g8 r | % 01
+  \repeat unfold 2 {g r r g r4 g8 r | } % 02 et 03
+  g8 r r g r4 g | % 04
+  \repeat unfold 2 {
+    aes8 r r aes r4 aes8 r |
+    aes8 r r aes r4 aes4 |} % 05 à 08
 
   %{
     r2. | %01
@@ -569,7 +588,7 @@ Tuba = \relative c, {
 \score {
     \new Staff = "P1"
       <<
-        \transpose c d {\Tuba}
+        \transpose c c {\Tuba}
         \sauts
       >>
   }
