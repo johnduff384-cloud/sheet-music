@@ -229,6 +229,16 @@ phraseUne = {
   \rythmeBase
 }
 
+phraseTrois = {
+  \rythmeBase
+  \transpose c des {\rythmeBase}
+  \transpose c des {\rythmeBase}
+  \rythmeBase
+  \transpose c des {\rythmeBase}
+  \transpose c des {\rythmeBase}
+  \rythmeBase
+}
+
 % 2. La structure et les sauts de ligne uniquement
 sauts = {
   s1*5 \break
@@ -254,7 +264,11 @@ nuances = {
   s1\< | % 42
   s1\f | % 43
   s1*7 | % 44 à 50
-  s1\mf |
+  s1\mf | s1*14 | % 51 à 65
+  s4. s8\f s2 | % 66
+  s1\mf | s1 | % 67 et 68
+  s1\f | s1*15 | % 69 à 84
+
 }
 
 % 4. On stocke la mélodie dans une variable
@@ -282,7 +296,6 @@ Tuba = \relative c, { % Partie de trombone en ut
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
   \repeat unfold 2 {\phraseUne } % 01 à 32
-  %\phraseUne %
 
   g'8 r r g r4 g8 r | % 33
   g8 r r c_> c_>[ c_>] c4_> \bar "||" % 34
@@ -295,14 +308,19 @@ Tuba = \relative c, { % Partie de trombone en ut
   bes( aes) | % 40
   aes( g) | % 41
   g1\< | % 42
-  c2( bes) | % 35
-  bes( aes) | % 36
-  aes( g) | % 37
-  g1 | % 38
-  c2( bes) | % 39
-  bes( aes) | % 40
-  aes( g) | % 41
-  g8 r r a_> a_>[ a_>] a4_> \bar "||" % 34
+  c2( bes) | % 43
+  bes( aes) | % 44
+  aes( g) | % 45
+  g1 | % 46
+  c2( bes) | % 47
+  bes( aes) | % 48
+  aes( g) | % 49
+  g8 r r a_> a_>[ a_>] a4_> \bar "||" % 50
+  \phraseTrois % 51 à 64
+  g8 r r g r4 g8 r | % 65
+  g8 r r g_> g_>[ g_>] g4_> \bar "||" % 66
+
+  \key f \major
 
 
   %{
