@@ -212,9 +212,24 @@ carreTexte = #(define-music-function (texte texte-suite) (markup? markup?)
 
 }
 
+%1. LEs variables Musicales
+rythmeBase = \relative c {
+  g8 r r g r4 g8 r |
+  g8 r r g r4 g |
+}
 
+phraseUne = {
+  \rythmeBase
+  \rythmeBase
+  \transpose c des {\rythmeBase}
+  \transpose c des {\rythmeBase}
+  \rythmeBase
+  \transpose c des {\rythmeBase}
+  \transpose c des {\rythmeBase}
+  \rythmeBase
+}
 
-
+% 2. La structure et les sauts de ligne uniquement
 sauts = {
   s1*5 \break
   \repeat unfold 4 { s1*6 \break }
@@ -231,12 +246,18 @@ sauts = {
   s1*7 \break
 }
 
-rythmeBase = {
-  g8 r r g r4 g8 r |
-  g8 r r g r4 g |
+% 3. On définit les nuances sur 16 mesures (avec des silences invisibles 's')
+nuances = {
+  s1\mf | s1*32 | % 01 à 33
+  s4. s8\f s2 | % 34
+  s1\mf | s1*6 | % 35 à 41
+  s1\< | % 42
+  s1\f | % 43
+  s1*7 | % 44 à 50
+  s1\mf |
 }
 
-
+% 4. On stocke la mélodie dans une variable
 Tuba = \relative c, { % Partie de trombone en ut
   \override Staff.Clef.full-size-change = ##t
   \clef bass
@@ -260,10 +281,28 @@ Tuba = \relative c, { % Partie de trombone en ut
   \override DynamicLineSpanner.padding = #1.5
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
-  g8'\mf r r g r4 g8 r | % 01
-  g r r g r4 g8 r | %02
-  \rythmeBase
-  \transpose c des, {\rythmeBase}
+  \repeat unfold 2 {\phraseUne } % 01 à 32
+  %\phraseUne %
+
+  g'8 r r g r4 g8 r | % 33
+  g8 r r c_> c_>[ c_>] c4_> \bar "||" % 34
+
+  c2( bes) | % 35
+  bes( aes) | % 36
+  aes( g) | % 37
+  es( g) | % 38
+  c2( bes) | % 39
+  bes( aes) | % 40
+  aes( g) | % 41
+  g1\< | % 42
+  c2( bes) | % 35
+  bes( aes) | % 36
+  aes( g) | % 37
+  g1 | % 38
+  c2( bes) | % 39
+  bes( aes) | % 40
+  aes( g) | % 41
+  g8 r r a_> a_>[ a_>] a4_> \bar "||" % 34
 
 
   %{
@@ -588,10 +627,10 @@ Tuba = \relative c, { % Partie de trombone en ut
 
 % The score definition
 \score {
-    \new Staff = "P1"
-      <<
-        \transpose c c {\Tuba}
-        \sauts
+    \new Staff <<
+       \new Voice \transpose c c {\Tuba}
+       \new Dynamics { \nuances }
+       \new Devnull { \sauts } % Contexte silencieux idéal pour la structure
       >>
   }
   % To create MIDI output, uncomment the following line:
