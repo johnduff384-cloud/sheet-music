@@ -1,7 +1,7 @@
 \version "2.26.0"
 
 
-  #(set-global-staff-size 20) % Taille globale de la partition, defaut : 20
+  #(set-global-staff-size 19) % Taille globale de la partition, defaut : 20
 
 
 \header {
@@ -268,7 +268,9 @@ nuances = {
   s4. s8\f s2 | % 66
   s1\mf | s1 | % 67 et 68
   s1\f | s1*15 | % 69 à 84
-
+  s1\mf | s1*14 | % 85 et 99
+  s4. s8\f s2 | % 100
+  s1*5 | % 101 à 105
 }
 
 % 4. On stocke la mélodie dans une variable
