@@ -231,7 +231,10 @@ sauts = {
   s1*7 \break
 }
 
-
+rythmeBase = {
+  g8 r r g r4 g8 r |
+  g8 r r g r4 g |
+}
 
 
 Tuba = \relative c, { % Partie de trombone en ut
@@ -258,11 +261,10 @@ Tuba = \relative c, { % Partie de trombone en ut
   \override Script.padding = #0.6 % Ecarte les points des staccati.
 
   g8'\mf r r g r4 g8 r | % 01
-  \repeat unfold 2 {g r r g r4 g8 r | } % 02 et 03
-  g8 r r g r4 g | % 04
-  \repeat unfold 2 {
-    aes8 r r aes r4 aes8 r |
-    aes8 r r aes r4 aes4 |} % 05 à 08
+  g r r g r4 g8 r | %02
+  \rythmeBase
+  \transpose c des, {\rythmeBase}
+
 
   %{
     r2. | %01
